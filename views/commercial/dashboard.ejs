@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Commercial - Garage Auto</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/commercial.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <div class="text-center mb-4">
+                        <h4 class="text-white">
+                            <i class="fas fa-chart-line me-2"></i>GarageApp
+                        </h4>
+                        <p class="text-muted small">Dashboard Commercial</p>
+                    </div>
+                    
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="/commercial/dashboard">
+                                <i class="fas fa-tachometer-alt me-2"></i>Tableau de bord
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#mes-voitures">
+                                <i class="fas fa-car me-2"></i>Mes Voitures
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#proposer-voiture">
+                                <i class="fas fa-plus-circle me-2"></i>Proposer une voiture
+                            </a>
+                        </li>
+                        <li class="nav-item mt-4">
+                            <a class="nav-link text-warning" href="/auth/logout">
+                                <i class="fas fa-sign-out-alt me-2"></i>Déconnexion
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <!-- Header -->
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">
+                        <i class="fas fa-chart-line me-2"></i>Dashboard Commercial
+                    </h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <div class="btn-group me-2">
+                            <span class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-user me-1"></i><%= user.nom %> <%= user.prenom %>
+                            </span>
+                            <span class="btn btn-sm btn-outline-secondary">
+                                <i class="fas fa-briefcase me-1"></i>Commercial
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistiques -->
+                <div class="row mb-4">
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card stat-card border-left-primary shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                            Total Voitures Proposées
+                                        </div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                            <%= totalVoitures %>
+                                        </div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <i class="fas fa-car fa-2x text-gray-300"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card stat-card border-left-success shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                            Validées
+                                        </div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                            <%= voitures.filter(v => v.statut_validation_mecanicien === 'validee').length %>
+                                        </div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <i class="fas fa-check-circle fa-2x text-gray-300"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card stat-card border-left-warning shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                            En Attente
+                                        </div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                            <%= voitures.filter(v => v.statut_validation_mecanicien === 'en_attente').length %>
+                                        </div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <i class="fas fa-clock fa-2x text-gray-300"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card stat-card border-left-info shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                            En Vente
+                                        </div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                            <%= voitures.filter(v => v.etat === 'a_vendre' || v.etat === 'vendue').length %>
+                                        </div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <i class="fas fa-dollar-sign fa-2x text-gray-300"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Proposer une Voiture -->
+                <div id="proposer-voiture" class="row mb-4">
+                    <div class="col-12">
+                        <div class="card shadow">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-plus-circle me-2"></i>Proposer une Nouvelle Voiture
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <form action="/commercial/voitures/proposer" method="POST" enctype="multipart/form-data" id="proposerForm">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="marque" class="form-label">Marque *</label>
+                                                <input type="text" class="form-control" id="marque" name="marque" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="modele" class="form-label">Modèle *</label>
+                                                <input type="text" class="form-control" id="modele" name="modele" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="description" class="form-label">Description</label>
+                                        <textarea class="form-control" id="description" name="description" rows="3" placeholder="Décrivez l'état de la voiture, ses caractéristiques..."></textarea>
+                                    </div>
+                                    
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="prix_achat" class="form-label">Prix d'achat (TND)</label>
+                                                <input type="number" class="form-control" id="prix_achat" name="prix_achat" step="0.01" min="0">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="prix_vente" class="form-label">Prix de vente (TND)</label>
+                                                <input type="number" class="form-control" id="prix_vente" name="prix_vente" step="0.01" min="0">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="image" class="form-label">Photo de la voiture</label>
+                                                <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-grid gap-2">
+                                        <button type="submit" class="btn btn-success btn-lg">
+                                            <i class="fas fa-paper-plane me-2"></i>Proposer la Voiture
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Mes Voitures -->
+                <div id="mes-voitures" class="row">
+                    <div class="col-12">
+                        <div class="card shadow">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-car me-2"></i>Mes Voitures Proposées
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <% if (voitures.length > 0) { %>
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>Photo</th>
+                                                    <th>Marque/Modèle</th>
+                                                    <th>Description</th>
+                                                    <th>Statut Validation</th>
+                                                    <th>État</th>
+                                                    <th>Date</th>
+                                                    <th>Prix Achat</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <% voitures.forEach(voiture => { %>
+                                                    <tr>
+                                                        <td>
+                                                            <% if (voiture.imageUrl) { %>
+                                                                <img src="<%= voiture.imageUrl %>" alt="<%= voiture.marque %> <%= voiture.modele %>" class="voiture-thumbnail">
+                                                            <% } else { %>
+                                                                <div class="no-image">
+                                                                    <i class="fas fa-car text-muted"></i>
+                                                                </div>
+                                                            <% } %>
+                                                        </td>
+                                                        <td>
+                                                            <strong><%= voiture.marque %> <%= voiture.modele %></strong>
+                                                        </td>
+                                                        <td>
+                                                            <span class="description-truncate" title="<%= voiture.description || 'Aucune description' %>">
+                                                                <%= voiture.description || 'Aucune description' %>
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            <span class="badge <%= getValidationBadgeClass(voiture.statut_validation_mecanicien) %>">
+                                                                <%= getValidationText(voiture.statut_validation_mecanicien) %>
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            <span class="badge <%= getEtatBadgeClass(voiture.etat) %>">
+                                                                <%= getEtatText(voiture.etat) %>
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            <%= new Date(voiture.createdAt).toLocaleDateString('fr-FR') %>
+                                                        </td>
+                                                        <td>
+                                                            <% if (voiture.prix_achat) { %>
+                                                                <span class="text-success fw-bold"><%= voiture.prix_achat %> TND</span>
+                                                            <% } else { %>
+                                                                <span class="text-muted">-</span>
+                                                            <% } %>
+                                                        </td>
+                                                        
+                                                    </tr>
+                                                <% }); %>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                <% } else { %>
+                                    <div class="text-center py-5">
+                                        <i class="fas fa-car fa-4x text-muted mb-3"></i>
+                                        <h4 class="text-muted">Aucune voiture proposée</h4>
+                                        <p class="text-muted">Utilisez le formulaire ci-dessus pour proposer votre première voiture.</p>
+                                        <a href="#proposer-voiture" class="btn btn-primary">
+                                            <i class="fas fa-plus me-2"></i>Proposer une voiture
+                                        </a>
+                                    </div>
+                                <% } %>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal de confirmation -->
+    <div class="modal fade" id="confirmationModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Proposition Envoyée</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center">
+                        <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                        <h5>Votre proposition a été envoyée avec succès !</h5>
+                        <p class="text-muted">Elle sera examinée par notre équipe de mécaniciens.</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Fermer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Gestion du formulaire de proposition
+        document.getElementById('proposerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            
+            fetch('/commercial/voitures/proposer', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data._id) {
+                    // Afficher le modal de confirmation
+                    const modal = new bootstrap.Modal(document.getElementById('confirmationModal'));
+                    modal.show();
+                    
+                    // Réinitialiser le formulaire
+                    this.reset();
+                    
+                    // Recharger la page après 2 secondes pour voir la nouvelle voiture
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 2000);
+                } else {
+                    alert('Erreur: ' + (data.message || 'Erreur lors de la proposition'));
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Erreur lors de la proposition');
+            });
+        });
+
+        // Smooth scroll pour les ancres
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+<% 
+// Fonctions helpers pour les badges
+function getValidationBadgeClass(statut) {
+    switch(statut) {
+        case 'validee': return 'bg-success';
+        case 'refusee': return 'bg-danger';
+        default: return 'bg-warning';
+    }
+}
+
+function getValidationText(statut) {
+    switch(statut) {
+        case 'validee': return 'Validée';
+        case 'refusee': return 'Refusée';
+        default: return 'En Attente';
+    }
+}
+
+function getEtatBadgeClass(etat) {
+    switch(etat) {
+        case 'proposee': return 'bg-secondary';
+        case 'validee': return 'bg-info';
+        case 'achetee': return 'bg-primary';
+        case 'en_maintenance': return 'bg-warning';
+        case 'a_vendre': return 'bg-success';
+        case 'vendue': return 'bg-dark';
+        default: return 'bg-light text-dark';
+    }
+}
+
+function getEtatText(etat) {
+    switch(etat) {
+        case 'proposee': return 'Proposée';
+        case 'validee': return 'Validée';
+        case 'achetee': return 'Achetée';
+        case 'en_maintenance': return 'En Maintenance';
+        case 'a_vendre': return 'À Vendre';
+        case 'vendue': return 'Vendue';
+        default: return etat;
+    }
+}
+%>

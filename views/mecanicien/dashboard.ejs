@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Mécanicien</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <div class="text-center mb-4">
+                        <h4 class="text-white">
+                            <i class="fas fa-tools me-2"></i>GarageApp
+                        </h4>
+                        <p class="text-muted small">Dashboard Mécanicien</p>
+                    </div>
+                    
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#">
+                                <i class="fas fa-tachometer-alt me-2"></i>Tableau de bord
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#voitures-section">
+                                <i class="fas fa-car me-2"></i>Voitures
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#maintenance-section">
+                                <i class="fas fa-wrench me-2"></i>Maintenances
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#validation-section">
+                                <i class="fas fa-check-circle me-2"></i>Validations
+                            </a>
+                        </li>
+                        <li class="nav-item mt-4">
+                            <a class="nav-link text-warning" href="/auth/logout">
+                                <i class="fas fa-sign-out-alt me-2"></i>Déconnexion
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <!-- Header -->
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">
+                        <i class="fas fa-tachometer-alt me-2"></i>Dashboard Mécanicien
+                    </h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <div class="btn-group me-2">
+                            <span class="btn btn-sm btn-outline-secondary">
+                                <i class="fas fa-user me-1"></i><%= user.nom %> <%= user.prenom %>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistiques -->
+                <div class="row mb-4">
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card stat-card border-left-primary shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                            Total Voitures
+                                        </div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                            <%= totalVoitures %>
+                                        </div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <i class="fas fa-car fa-2x text-gray-300"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card stat-card border-left-success shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                            En Maintenance
+                                        </div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                            <%= voitures.filter(v => v.etat === 'en_maintenance').length %>
+                                        </div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <i class="fas fa-wrench fa-2x text-gray-300"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card stat-card border-left-info shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                            À Valider
+                                        </div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                            <%= voitures.filter(v => v.statut_validation_mecanicien === 'en_attente').length %>
+                                        </div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <i class="fas fa-check-circle fa-2x text-gray-300"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card stat-card border-left-warning shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                            Prêtes à Vendre
+                                        </div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                                            <%= voitures.filter(v => v.etat === 'pret_a_vendre').length %>
+                                        </div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <i class="fas fa-dollar-sign fa-2x text-gray-300"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Validation des Voitures -->
+                <div id="validation-section" class="row mb-4">
+                    <div class="col-12">
+                        <div class="card shadow">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-check-circle me-2"></i>Voitures à Valider
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <% const voituresAValider = voitures.filter(v => v.statut_validation_mecanicien === 'en_attente'); %>
+                                <% if (voituresAValider.length > 0) { %>
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>Marque/Modèle</th>
+                                                    <th>Description</th>
+                                                    <th>Proposée par</th>
+                                                    <th>Date</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <% voituresAValider.forEach(voiture => { %>
+                                                    <tr>
+                                                        <td>
+                                                            <strong><%= voiture.marque %> <%= voiture.modele %></strong>
+                                                        </td>
+                                                        <td><%= voiture.description || 'Aucune description' %></td>
+                                                        <td>
+                                                            <% if (voiture.proposePar) { %>
+                                                                <%= voiture.proposePar.nom %> <%= voiture.proposePar.prenom %>
+                                                            <% } else { %>
+                                                                Non spécifié
+                                                            <% } %>
+                                                        </td>
+                                                        <td><%= new Date(voiture.createdAt).toLocaleDateString() %></td>
+                                                        <td>
+                                                            <div class="btn-group">
+                                                                <button type="button" 
+                                                                        class="btn btn-success btn-sm" 
+                                                                        data-bs-toggle="modal" 
+                                                                        data-bs-target="#confirmationModal"
+                                                                        data-voiture-id="<%= voiture._id %>"
+                                                                        data-voiture-name="<%= voiture.marque %> <%= voiture.modele %>"
+                                                                        data-action="valider">
+                                                                    <i class="fas fa-check me-1"></i>Approuver
+                                                                </button>
+                                                                <button type="button" 
+                                                                        class="btn btn-danger btn-sm ms-1" 
+                                                                        data-bs-toggle="modal" 
+                                                                        data-bs-target="#confirmationModal"
+                                                                        data-voiture-id="<%= voiture._id %>"
+                                                                        data-voiture-name="<%= voiture.marque %> <%= voiture.modele %>"
+                                                                        data-action="refuser">
+                                                                    <i class="fas fa-times me-1"></i>Refuser
+                                                                </button>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                <% }); %>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                <% } else { %>
+                                    <div class="text-center py-4">
+                                        <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                                        <h5>Aucune voiture à valider</h5>
+                                        <p class="text-muted">Toutes les voitures ont été traitées.</p>
+                                    </div>
+                                <% } %>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Voitures en Maintenance -->
+                <div id="voitures-section" class="row mb-4">
+                    <div class="col-12">
+                        <div class="card shadow">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-car me-2"></i>Voitures en Maintenance
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <% const voituresEnMaintenance = voitures.filter(v => v.etat === 'en_maintenance' || v.etat === 'achetee'); %>
+                                    <% if (voituresEnMaintenance.length > 0) { %>
+                                        <% voituresEnMaintenance.forEach(voiture => { %>
+                                            <div class="col-md-6 col-lg-4 mb-3">
+                                                <div class="card voiture-card h-100">
+                                                    <% if (voiture.imageUrl) { %>
+                                                        <img src="<%= voiture.imageUrl %>" class="card-img-top" alt="<%= voiture.marque %> <%= voiture.modele %>" style="height: 200px; object-fit: cover;">
+                                                    <% } else { %>
+                                                        <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                                                            <i class="fas fa-car fa-3x text-muted"></i>
+                                                        </div>
+                                                    <% } %>
+                                                    <div class="card-body">
+                                                        <h6 class="card-title">
+                                                            <%= voiture.marque %> <%= voiture.modele %>
+                                                        </h6>
+                                                        <p class="card-text small text-muted">
+                                                            <%= voiture.description || 'Aucune description' %>
+                                                        </p>
+                                                        <div class="mb-2">
+                                                            <span class="badge bg-primary">Prix achat: <%= voiture.prix_achat || 0 %> TND</span>
+                                                        </div>
+                                                        <div class="mb-2">
+                                                            <span class="badge bg-success">Coût maintenance: <%= voiture.totalMaintenance || 0 %> TND</span>
+                                                        </div>
+                                                        <div class="d-grid gap-2">
+                                                            <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#maintenanceModal" 
+                                                                    data-voiture-id="<%= voiture._id %>" data-voiture-name="<%= voiture.marque %> <%= voiture.modele %>">
+                                                                <i class="fas fa-wrench me-1"></i>Ajouter Maintenance
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        <% }); %>
+                                    <% } else { %>
+                                        <div class="col-12 text-center py-4">
+                                            <i class="fas fa-car fa-3x text-muted mb-3"></i>
+                                            <h5>Aucune voiture en maintenance</h5>
+                                            <p class="text-muted">Les voitures validées apparaîtront ici.</p>
+                                        </div>
+                                    <% } %>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Historique des Maintenances -->
+                <div id="maintenance-section" class="row">
+                    <div class="col-12">
+                        <div class="card shadow">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-history me-2"></i>Historique des Maintenances
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <% if (maintenances && maintenances.length > 0) { %>
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>Voiture</th>
+                                                    <th>Opérations</th>
+                                                    <th>Coût Total</th>
+                                                    <th>Date</th>
+                                                    <th>Mécanicien</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <% maintenances.forEach(maintenance => { %>
+                                                    <tr>
+                                                        <td>
+                                                            <% if (maintenance.voiture_id) { %>
+                                                                <strong><%= maintenance.voiture_id.marque %> <%= maintenance.voiture_id.modele %></strong>
+                                                            <% } else { %>
+                                                                Voiture non trouvée
+                                                            <% } %>
+                                                        </td>
+                                                        <td>
+                                                            <% if (maintenance.operations && maintenance.operations.length > 0) { %>
+                                                                <ul class="list-unstyled mb-0">
+                                                                    <% maintenance.operations.forEach(op => { %>
+                                                                        <li class="small">
+                                                                            <i class="fas fa-cog me-1 text-muted"></i>
+                                                                            <%= op.type %>: <%= op.cout %> TND
+                                                                        </li>
+                                                                    <% }); %>
+                                                                </ul>
+                                                            <% } else { %>
+                                                                <span class="text-muted">Aucune opération</span>
+                                                            <% } %>
+                                                        </td>
+                                                        <td>
+                                                            <span class="badge bg-success rounded-pill">
+                                                                <%= maintenance.totalCout || 0 %> TND
+                                                            </span>
+                                                        </td>
+                                                        <td><%= new Date(maintenance.createdAt).toLocaleDateString() %></td>
+                                                        <td>
+                                                            <% if (maintenance.mecanicien_id) { %>
+                                                                <%= maintenance.mecanicien_id.nom %> <%= maintenance.mecanicien_id.prenom %>
+                                                            <% } else { %>
+                                                                Non spécifié
+                                                            <% } %>
+                                                        </td>
+                                                    </tr>
+                                                <% }); %>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                <% } else { %>
+                                    <div class="text-center py-4">
+                                        <i class="fas fa-wrench fa-3x text-muted mb-3"></i>
+                                        <h5>Aucune maintenance enregistrée</h5>
+                                        <p class="text-muted">Les maintenances apparaîtront ici.</p>
+                                    </div>
+                                <% } %>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal de confirmation pour validation/refus -->
+    <div class="modal fade" id="confirmationModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="confirmationModalTitle">Confirmation</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center">
+                        <i class="fas fa-question-circle fa-3x text-warning mb-3" id="confirmationModalIcon"></i>
+                        <h5 id="confirmationModalMessage">Êtes-vous sûr de vouloir effectuer cette action ?</h5>
+                        <p class="text-muted" id="confirmationModalDetails"></p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <form id="confirmationForm" method="POST" style="display: inline;">
+                        <input type="hidden" name="validation" id="validationInput">
+                        <button type="submit" class="btn" id="confirmationButton">
+                            <i class="fas fa-check me-1"></i>Confirmer
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal pour ajouter une maintenance -->
+    <div class="modal fade" id="maintenanceModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Ajouter une Maintenance</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="maintenanceForm" method="POST">
+                    <div class="modal-body">
+                        <input type="hidden" name="voiture_id" id="voitureId">
+                        <div class="mb-3">
+                            <label class="form-label">Voiture</label>
+                            <input type="text" class="form-control" id="voitureName" readonly>
+                        </div>
+                        <div id="operationsContainer">
+                            <div class="operation-item border p-3 mb-3">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Type d'opération</label>
+                                        <input type="text" class="form-control" name="operations[0][type]" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Coût (TND)</label>
+                                        <input type="number" class="form-control" name="operations[0][cout]" step="0.01" min="0" required>
+                                    </div>
+                                    <div class="col-md-2 d-flex align-items-end">
+                                        <button type="button" class="btn btn-danger btn-sm remove-operation" style="display: none;">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-outline-secondary btn-sm" id="addOperation">
+                            <i class="fas fa-plus me-1"></i>Ajouter une opération
+                        </button>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                        <button type="button" class="btn btn-primary" id="confirmMaintenanceBtn">
+                            <i class="fas fa-wrench me-1"></i>Confirmer la Maintenance
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de confirmation pour maintenance -->
+    <div class="modal fade" id="maintenanceConfirmationModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-warning text-white">
+                    <h5 class="modal-title">Confirmation de Maintenance</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-tools fa-3x text-warning mb-3"></i>
+                        <h5>Récapitulatif de la maintenance</h5>
+                    </div>
+                    
+                    <div class="maintenance-summary">
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <strong>Voiture:</strong>
+                            </div>
+                            <div class="col-6" id="summaryVoitureName"></div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <strong>Total des opérations:</strong>
+                            </div>
+                            <div class="col-6" id="summaryTotalOperations"></div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <strong>Coût total:</strong>
+                            </div>
+                            <div class="col-6">
+                                <span class="badge bg-success fs-6" id="summaryTotalCost">0 TND</span>
+                            </div>
+                        </div>
+                        
+                        <div class="operations-list mt-3">
+                            <h6>Détail des opérations:</h6>
+                            <div id="summaryOperationsList" class="small"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info mt-3">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Cette action enregistrera la maintenance et marquera la voiture comme prête à vendre.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Modifier</button>
+                    <button type="button" class="btn btn-success" id="finalConfirmMaintenanceBtn">
+                        <i class="fas fa-check me-1"></i>Confirmer et Enregistrer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de succès -->
+    <div class="modal fade" id="successModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">Succès</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                    <h5 id="successMessage">Action effectuée avec succès</h5>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" data-bs-dismiss="modal">Fermer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Variables globales
+        let currentVoitureId = null;
+        let currentVoitureName = null;
+
+        // Gestion du modal de confirmation pour validation/refus
+        const confirmationModal = document.getElementById('confirmationModal');
+        confirmationModal.addEventListener('show.bs.modal', function (event) {
+            const button = event.relatedTarget;
+            currentVoitureId = button.getAttribute('data-voiture-id');
+            currentVoitureName = button.getAttribute('data-voiture-name');
+            const action = button.getAttribute('data-action');
+            
+            const form = document.getElementById('confirmationForm');
+            form.action = `/voitures/${currentVoitureId}/valider`;
+            
+            if (action === 'valider') {
+                // Configuration pour l'approbation
+                document.getElementById('confirmationModalTitle').textContent = 'Confirmation d\'approbation';
+                document.getElementById('confirmationModalIcon').className = 'fas fa-check-circle fa-3x text-success mb-3';
+                document.getElementById('confirmationModalMessage').textContent = 'Approuver cette voiture ?';
+                document.getElementById('confirmationModalDetails').textContent = `Vous êtes sur le point d'approuver la voiture : ${currentVoitureName}`;
+                document.getElementById('validationInput').value = 'validee';
+                document.getElementById('confirmationButton').className = 'btn btn-success';
+                document.getElementById('confirmationButton').innerHTML = '<i class="fas fa-check me-1"></i>Approuver';
+            } else {
+                // Configuration pour le refus
+                document.getElementById('confirmationModalTitle').textContent = 'Confirmation de refus';
+                document.getElementById('confirmationModalIcon').className = 'fas fa-times-circle fa-3x text-danger mb-3';
+                document.getElementById('confirmationModalMessage').textContent = 'Refuser cette voiture ?';
+                document.getElementById('confirmationModalDetails').textContent = `Vous êtes sur le point de refuser la voiture : ${currentVoitureName}`;
+                document.getElementById('validationInput').value = 'refusee';
+                document.getElementById('confirmationButton').className = 'btn btn-danger';
+                document.getElementById('confirmationButton').innerHTML = '<i class="fas fa-times me-1"></i>Refuser';
+            }
+        });
+
+        // Gestion de la soumission du formulaire de confirmation
+        document.getElementById('confirmationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const url = this.action;
+            
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(Object.fromEntries(formData))
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.voiture) {
+                    // Fermer le modal de confirmation
+                    const confirmationModalInstance = bootstrap.Modal.getInstance(confirmationModal);
+                    confirmationModalInstance.hide();
+                    
+                    // Afficher le modal de succès
+                    const action = document.getElementById('validationInput').value === 'validee' ? 'approuvée' : 'refusée';
+                    document.getElementById('successMessage').textContent = `Voiture ${action} avec succès !`;
+                    const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+                    successModal.show();
+                    
+                    // Recharger la page après 2 secondes
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 2000);
+                } else {
+                    alert('Erreur: ' + (data.message || 'Erreur lors de la validation'));
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Erreur lors de la validation');
+            });
+        });
+
+        // Gestion du modal de maintenance
+        const maintenanceModal = document.getElementById('maintenanceModal');
+        maintenanceModal.addEventListener('show.bs.modal', function (event) {
+            const button = event.relatedTarget;
+            const voitureId = button.getAttribute('data-voiture-id');
+            const voitureName = button.getAttribute('data-voiture-name');
+            
+            document.getElementById('voitureId').value = voitureId;
+            document.getElementById('voitureName').value = voitureName;
+            document.getElementById('maintenanceForm').action = `/voitures/${voitureId}/maintenance`;
+            
+            // Réinitialiser le compteur d'opérations
+            operationCount = 1;
+            
+            // Réinitialiser le conteneur d'opérations (garder seulement la première)
+            const container = document.getElementById('operationsContainer');
+            const firstOperation = container.querySelector('.operation-item');
+            container.innerHTML = '';
+            container.appendChild(firstOperation);
+            
+            // Réinitialiser les champs de la première opération
+            const inputs = firstOperation.querySelectorAll('input');
+            inputs.forEach(input => input.value = '');
+            
+            // Cacher le bouton de suppression de la première opération
+            firstOperation.querySelector('.remove-operation').style.display = 'none';
+        });
+
+        // Gestion des opérations multiples
+        let operationCount = 1;
+        document.getElementById('addOperation').addEventListener('click', function() {
+            const container = document.getElementById('operationsContainer');
+            const newOperation = document.createElement('div');
+            newOperation.className = 'operation-item border p-3 mb-3';
+            newOperation.innerHTML = `
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="form-label">Type d'opération</label>
+                        <input type="text" class="form-control" name="operations[${operationCount}][type]" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Coût (TND)</label>
+                        <input type="number" class="form-control" name="operations[${operationCount}][cout]" step="0.01" min="0" required>
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="button" class="btn btn-danger btn-sm remove-operation">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            container.appendChild(newOperation);
+            operationCount++;
+
+            // Afficher les boutons de suppression pour toutes les opérations
+            document.querySelectorAll('.remove-operation').forEach(btn => {
+                btn.style.display = 'block';
+            });
+        });
+
+        // Suppression d'opération
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.remove-operation')) {
+                e.target.closest('.operation-item').remove();
+                operationCount--;
+                
+                // Renuméroter les opérations restantes
+                const operations = document.querySelectorAll('.operation-item');
+                operations.forEach((op, index) => {
+                    const typeInput = op.querySelector('input[name^="operations"]');
+                    const costInput = op.querySelector('input[name$="[cout]"]');
+                    
+                    typeInput.name = `operations[${index}][type]`;
+                    costInput.name = `operations[${index}][cout]`;
+                });
+                
+                // Mettre à jour le compteur
+                operationCount = operations.length;
+                
+                // Cacher le bouton de suppression s'il ne reste qu'une opération
+                if (operations.length === 1) {
+                    operations[0].querySelector('.remove-operation').style.display = 'none';
+                }
+            }
+        });
+
+        // Confirmation de maintenance
+        document.getElementById('confirmMaintenanceBtn').addEventListener('click', function() {
+            // Récupérer les données du formulaire
+            const voitureName = document.getElementById('voitureName').value;
+            const operations = [];
+            let totalCost = 0;
+            
+            // Récupérer toutes les opérations
+            document.querySelectorAll('.operation-item').forEach((op, index) => {
+                const typeInput = op.querySelector('input[name^="operations"]');
+                const costInput = op.querySelector('input[name$="[cout]"]');
+                
+                if (typeInput.value && costInput.value) {
+                    const operation = {
+                        type: typeInput.value,
+                        cost: parseFloat(costInput.value)
+                    };
+                    operations.push(operation);
+                    totalCost += operation.cost;
+                }
+            });
+            
+            // Vérifier qu'il y a au moins une opération
+            if (operations.length === 0) {
+                alert('Veuillez ajouter au moins une opération de maintenance');
+                return;
+            }
+            
+            // Mettre à jour le modal de confirmation
+            document.getElementById('summaryVoitureName').textContent = voitureName;
+            document.getElementById('summaryTotalOperations').textContent = operations.length;
+            document.getElementById('summaryTotalCost').textContent = totalCost.toFixed(2) + ' TND';
+            
+            // Mettre à jour la liste des opérations
+            const operationsList = document.getElementById('summaryOperationsList');
+            operationsList.innerHTML = '';
+            operations.forEach(op => {
+                const opElement = document.createElement('div');
+                opElement.className = 'd-flex justify-content-between border-bottom py-1';
+                opElement.innerHTML = `
+                    <span>${op.type}</span>
+                    <span class="text-success">${op.cost.toFixed(2)} TND</span>
+                `;
+                operationsList.appendChild(opElement);
+            });
+            
+            // Fermer le modal de maintenance et ouvrir le modal de confirmation
+            const maintenanceModalInstance = bootstrap.Modal.getInstance(maintenanceModal);
+            maintenanceModalInstance.hide();
+            
+            const confirmationModal = new bootstrap.Modal(document.getElementById('maintenanceConfirmationModal'));
+            confirmationModal.show();
+        });
+
+        // Confirmation finale de maintenance
+        document.getElementById('finalConfirmMaintenanceBtn').addEventListener('click', function() {
+            const form = document.getElementById('maintenanceForm');
+            const formData = new FormData(form);
+            const url = form.action;
+            
+            // Convertir FormData en objet pour l'envoyer en JSON
+            const data = {};
+            for (let [key, value] of formData.entries()) {
+                if (key.includes('operations')) {
+                    // Gérer les tableaux pour les opérations
+                    const match = key.match(/operations\[(\d+)\]\[(\w+)\]/);
+                    if (match) {
+                        const index = match[1];
+                        const field = match[2];
+                        if (!data.operations) data.operations = [];
+                        if (!data.operations[index]) data.operations[index] = {};
+                        data.operations[index][field] = value;
+                    }
+                } else {
+                    data[key] = value;
+                }
+            }
+            
+            // Convertir l'objet operations en tableau
+            if (data.operations) {
+                data.operations = Object.values(data.operations);
+            }
+            
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.voiture) {
+                    // Fermer le modal de confirmation
+                    const confirmationModalInstance = bootstrap.Modal.getInstance(document.getElementById('maintenanceConfirmationModal'));
+                    confirmationModalInstance.hide();
+                    
+                    // Afficher le modal de succès
+                    document.getElementById('successMessage').textContent = 'Maintenance ajoutée avec succès !';
+                    const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+                    successModal.show();
+                    
+                    // Recharger la page après 2 secondes
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 2000);
+                } else {
+                    alert('Erreur: ' + (data.message || 'Erreur lors de l\'ajout de la maintenance'));
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Erreur lors de l\'ajout de la maintenance');
+            });
+        });
+
+        // Smooth scroll pour les ancres
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

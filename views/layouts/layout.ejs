@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title || 'Garage Auto' %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <% if (typeof user !== 'undefined' && user) { %>
+        <header>
+            <nav>
+                <div class="nav-brand">Garage Auto</div>
+                <div class="nav-user">
+                    Connecté en tant que: <strong><%= user.role %></strong>
+                    <a href="/auth/logout" class="logout-btn">Déconnexion</a>
+                </div>
+            </nav>
+        </header>
+    <% } %>
+    
+    <main>
+        <%- body %>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Garage Auto. Tous droits réservés.</p>
+    </footer>
+</body>
+</html>

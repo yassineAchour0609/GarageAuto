@@ -1,0 +1,416 @@
+/* ===== VARIABLES CSS ===== */
+:root {
+  --primary-color: #3498db;
+  --primary-dark: #2980b9;
+  --secondary-color: #2c3e50;
+  --secondary-light: #34495e;
+  --success-color: #27ae60;
+  --warning-color: #f39c12;
+  --info-color: #17a2b8;
+  --danger-color: #e74c3c;
+  --text-light: #ecf0f1;
+  --text-muted: #95a5a6;
+  --bg-light: #f8f9fa;
+  --border-color: #dee2e6;
+  --shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+  --shadow-hover: 0 0.5rem 2rem 0 rgba(58, 59, 69, 0.2);
+  --transition: all 0.3s ease;
+  --border-radius: 10px;
+}
+
+/* ===== STYLES GÉNÉRAUX ===== */
+body {
+  background-color: var(--bg-light);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--secondary-color) 0%, var(--secondary-light) 100%);
+  box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar .text-center {
+  padding: 20px 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar h4 {
+  color: var(--text-light);
+  font-weight: 600;
+  margin: 0;
+}
+
+.sidebar .text-muted {
+  color: var(--text-muted) !important;
+  font-size: 0.85em;
+}
+
+.sidebar .nav-link {
+  color: var(--text-light);
+  padding: 15px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.sidebar .nav-link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  background: var(--primary-color);
+  transform: scaleY(0);
+  transition: var(--transition);
+}
+
+.sidebar .nav-link:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--primary-color);
+  padding-left: 25px;
+}
+
+.sidebar .nav-link:hover::before {
+  transform: scaleY(1);
+}
+
+.sidebar .nav-link.active {
+  background: var(--primary-color);
+  color: white;
+  border-left: 4px solid var(--primary-dark);
+}
+
+.sidebar .nav-link i {
+  width: 20px;
+  margin-right: 10px;
+  text-align: center;
+}
+
+/* ===== CONTENU PRINCIPAL ===== */
+.main-content {
+  background-color: var(--bg-light);
+  min-height: 100vh;
+}
+
+/* Header */
+.border-bottom {
+  border-bottom: 2px solid var(--border-color) !important;
+}
+
+/* ===== CARTES DE STATISTIQUES ===== */
+.stat-card {
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+  border: none;
+  overflow: hidden;
+  position: relative;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-color), var(--primary-dark));
+}
+
+.stat-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+}
+
+.stat-card.border-left-primary::before { background: linear-gradient(90deg, var(--primary-color), var(--primary-dark)); }
+.stat-card.border-left-success::before { background: linear-gradient(90deg, var(--success-color), #229954); }
+.stat-card.border-left-warning::before { background: linear-gradient(90deg, var(--warning-color), #e67e22); }
+.stat-card.border-left-info::before { background: linear-gradient(90deg, var(--info-color), #138496); }
+
+.stat-card .card-body {
+  padding: 1.5rem;
+}
+
+.stat-card .text-xs {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.stat-card .h5 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.stat-card .col-auto i {
+  opacity: 0.8;
+  transition: var(--transition);
+}
+
+.stat-card:hover .col-auto i {
+  transform: scale(1.1);
+  opacity: 1;
+}
+
+/* ===== CARTES DE VOITURES ===== */
+.voiture-card {
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+  overflow: hidden;
+  height: 100%;
+}
+
+.voiture-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--success-color);
+}
+
+.voiture-image {
+  height: 200px;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.voiture-card:hover .voiture-image {
+  transform: scale(1.05);
+}
+
+.voiture-card .card-header {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef) !important;
+  color: var(--secondary-color) !important;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.voiture-info {
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  padding: 15px 0;
+  margin: 15px 0;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.info-item:last-child {
+  margin-bottom: 0;
+}
+
+.description-truncate {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.price-section {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  padding: 15px;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+}
+
+/* ===== FORMULAIRES ===== */
+.form-control {
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 10px 15px;
+  transition: var(--transition);
+  font-size: 0.9rem;
+}
+
+.form-control:focus {
+  border-color: var(--success-color);
+  box-shadow: 0 0 0 0.2rem rgba(39, 174, 96, 0.25);
+  transform: translateY(-2px);
+}
+
+.form-label {
+  font-weight: 600;
+  color: var(--secondary-color);
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.btn {
+  border-radius: var(--border-radius);
+  font-weight: 500;
+  transition: var(--transition);
+  border: none;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, var(--success-color), #229954);
+}
+
+.btn-lg {
+  padding: 12px 24px;
+  font-size: 1.1rem;
+}
+
+/* ===== BADGES ===== */
+.badge {
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+}
+
+.bg-success { background: linear-gradient(135deg, var(--success-color), #229954) !important; }
+
+/* ===== STATISTIQUES ===== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.stat-item {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  padding: 15px;
+  border-radius: var(--border-radius);
+  text-align: center;
+  border: 1px solid var(--border-color);
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ===== ÉTATS VIDES ===== */
+.text-center.py-5 {
+  padding: 60px 20px;
+}
+
+.text-center.py-5 i {
+  opacity: 0.5;
+  margin-bottom: 20px;
+}
+
+.text-center.py-5 h4 {
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.text-center.py-5 p {
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+/* ===== MODALS ===== */
+.modal-content {
+  border: none;
+  border-radius: var(--border-radius);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+  background: linear-gradient(135deg, var(--success-color), #229954);
+  color: white;
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+  border: none;
+  padding: 15px 20px;
+}
+
+.modal-title {
+  font-weight: 600;
+}
+
+.modal-body {
+  padding: 30px 20px;
+}
+
+.modal-footer {
+  border-top: 1px solid var(--border-color);
+  padding: 15px 20px;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card, .stat-card {
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    z-index: 1000;
+    transform: translateX(-100%);
+    transition: var(--transition);
+  }
+  
+  .sidebar.show {
+    transform: translateX(0);
+  }
+  
+  .main-content {
+    margin-left: 0 !important;
+  }
+  
+  .stat-card .h5 {
+    font-size: 1.5rem;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .voiture-image {
+    height: 150px;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-dark);
+}
